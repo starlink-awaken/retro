@@ -1,0 +1,149 @@
+[
+  {
+    "id": 1,
+    "name": "用户需求验证定律",
+    "summary": "没问过用户 = 猜",
+    "level": "铁律",
+    "content": "没有被验证的用户需求 = 假设 = 可能是错的",
+    "tags": ["用户", "需求", "调研", "验证", "访谈"],
+    "scenarios": ["启动新项目", "功能规划", "需求变更"],
+    "confidence_levels": [
+      { "level": "0%", "condition": "假设（我觉得用户需要...）" },
+      { "level": "30%", "condition": "调研（1-3 个访谈）" },
+      { "level": "60%", "condition": "验证（5-10 个访谈 + 数据）" },
+      { "level": "90%", "condition": "确认（30+ 问卷 + 支付验证）" }
+    ],
+    "case": "context-compression"
+  },
+  {
+    "id": 2,
+    "name": "ROI 保守主义",
+    "summary": "乐观是幻想，保守是智慧",
+    "level": "铁律",
+    "content": "永远用保守情景做决策，乐观情景是给投资人看的",
+    "tags": ["ROI", "成本", "估算", "收益", "预算"],
+    "scenarios": ["项目预算", "技术选型", "团队规划"],
+    "adjustment_factors": [
+      { "type": "开发时间", "factor": "×1.5" },
+      { "type": "开发成本", "factor": "×1.3" },
+      { "type": "收益", "factor": "×0.7" },
+      { "type": "ROI", "factor": "×0.5" }
+    ],
+    "case": "roi-overestimate"
+  },
+  {
+    "id": 3,
+    "name": "XY Problem 警惕机制",
+    "summary": "问 5 次'为什么'再动手",
+    "level": "金律",
+    "content": "每解决一个问题之前，问三次'为什么'",
+    "tags": ["XY Problem", "问题定义", "根因", "分析"],
+    "scenarios": ["问题解决", "需求分析", "方案设计"],
+    "questions": [
+      { "q": "为什么需要优化 Token？", "a": "因为 Token 成本高" },
+      { "q": "为什么 Token 成本高？", "a": "因为上下文太大" },
+      { "q": "为什么上下文太大？", "a": "因为...（这才是真正的问题）" }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "多代理分析 ROI",
+    "summary": "花小钱防大祸",
+    "level": "建议",
+    "content": "分析成本是固定的，遗漏风险的代价是无限的",
+    "tags": ["多代理", "分析", "风险", "决策"],
+    "scenarios": ["重大决策", "方案评估", "风险识别"],
+    "cost_comparison": [
+      { "method": "单代理分析", "cost": "$10", "risk_leakage": "可能遗漏 10+ 风险" },
+      { "method": "多代理分析 (12 代理)", "cost": "$80", "risk_leakage": "遗漏风险 < 2" }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "竞品沉默 = 警告",
+    "summary": "90% 有原因",
+    "level": "银律",
+    "content": "如果所有竞品都不做某件事，要么是他们错了，要么是你错了",
+    "tags": ["竞品", "对标", "行业", "调研"],
+    "scenarios": ["产品规划", "技术选型", "功能设计"],
+    "silence_reasons": [
+      { "reason": "已经试过，失败了", "probability": "40%" },
+      { "reason": "数据不支持，ROI 为负", "probability": "30%" },
+      { "reason": "用户不想要", "probability": "20%" },
+      { "reason": "还没想到", "probability": "10%" }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "文档金字塔法则",
+    "summary": "5% 结论，20% 方案，75% 细节",
+    "level": "建议",
+    "content": "80% 的人只会看执行摘要，19% 会看详细方案，1% 会看技术细节",
+    "tags": ["文档", "结构", "沟通", "汇报"],
+    "scenarios": ["文档编写", "汇报演示", "知识传递"],
+    "structure": [
+      { "layer": "执行摘要", "content": "结论 + 建议", "ratio": "5%", "audience": "决策者" },
+      { "layer": "详细方案", "content": "方案对比", "ratio": "20%", "audience": "项目经理" },
+      { "layer": "技术文档", "content": "实施细节", "ratio": "75%", "audience": "开发者" }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "隐性成本倍增器",
+    "summary": "算到的成本只是冰山",
+    "level": "银律",
+    "content": "显性成本是冰山一角，隐性成本是水下巨兽",
+    "tags": ["隐性成本", "维护", "TCO", "预算"],
+    "scenarios": ["项目预算", "技术选型", "供应商评估"],
+    "hidden_costs": ["维护时间", "培训成本", "迁移成本", "技术债务"],
+    "ratio": "1 : 2~3"
+  },
+  {
+    "id": 8,
+    "name": "可测量 = 可管理",
+    "summary": "模糊 = 无效",
+    "level": "金律",
+    "content": "模糊的指标 = 没有指标",
+    "tags": ["指标", "测量", "KPI", "验收", "OKR"],
+    "scenarios": ["目标设定", "验收标准", "进度追踪"],
+    "template": {
+      "bad": "Token 节省 ≥ 30%",
+      "good": "Token 节省 ≥ 30%",
+      "method": "对比优化前后 SKILL.md 加载 token 数",
+      "tool": "Claude Token Counter",
+      "threshold": "连续 10 次测试 ≥ 30%",
+      "timing": "每次会话首轮响应"
+    }
+  },
+  {
+    "id": 9,
+    "name": "技术选型验证律",
+    "summary": "先 POC 再上车",
+    "level": "铁律",
+    "content": "未经验证的生产工具 = 定时炸弹",
+    "tags": ["技术选型", "POC", "验证", "工具"],
+    "scenarios": ["技术选型", "工具引入", "框架评估"],
+    "checklist": [
+      "最小 POC 完成 (2 小时内)",
+      "依赖健康检查 (stars, issues, maintenance)",
+      "替代方案备选",
+      "失败回滚计划",
+      "社区活跃度验证"
+    ],
+    "case": "bmad-fail"
+  },
+  {
+    "id": 10,
+    "name": "分阶段决策框架",
+    "summary": "每个阶段必须有退出点",
+    "level": "银律",
+    "content": "每个阶段必须有明确的 Go/No-Go 决策点",
+    "tags": ["分阶段", "决策", "Go/No-Go", "止损"],
+    "scenarios": ["项目启动", "阶段评审", "风险管控"],
+    "decision_points": [
+      { "phase": "调研后", "question": "是否继续？", "condition": "≥70% 用户支持" },
+      { "phase": "MVP 后", "question": "是否扩展？", "condition": "Token 节省 ≥30%" },
+      { "phase": "阶段末", "question": "是否回滚？", "condition": "ROI < 0" }
+    ]
+  }
+]

@@ -1,0 +1,64 @@
+[
+  {
+    "id": "context-compression",
+    "title": "Context Compression 项目",
+    "project": "PAI Context 优化",
+    "lesson": "用户需求未验证",
+    "outcome": "写了 2,813 行文档，但 0 个用户访谈",
+    "principles": ["用户需求验证", "ROI 保守主义", "文档金字塔"],
+    "date": "2026-02-09",
+    "analysis": {
+      "problem": "投入大量时间分析 Token 优化方案，但从未验证用户是否真的需要",
+      "root_cause": "XY Problem - 假设用户关心 Token 成本",
+      "lessons": [
+        "没问过用户 = 猜",
+        "写了 2813 行文档 = 0 个用户访谈",
+        "12 个代理揭露了 15+ 风险点，但缺少真实用户验证"
+      ]
+    }
+  },
+  {
+    "id": "bmad-fail",
+    "title": "BMad 安装失败",
+    "project": "BMad-Method 框架",
+    "lesson": "技术选型未验证",
+    "outcome": "尝试 4 种方法，浪费 30 分钟，clack/prompts 库 bug",
+    "principles": ["技术选型验证律"],
+    "date": "2026-02-09",
+    "analysis": {
+      "problem": "未经验证的工具，安装失败",
+      "attempts": [
+        "expect 脚本（clack bug）",
+        "Python pty（clack bug）",
+        "yes \"\" | npx（不接受 stdin）"
+      ],
+      "lessons": [
+        "先做 POC 再上车",
+        "clack/prompts 库在 pty 环境有 bug",
+        "未验证的依赖 = 定时炸弹"
+      ]
+    }
+  },
+  {
+    "id": "roi-overestimate",
+    "title": "ROI 计算过度乐观",
+    "project": "Context Compression 方案",
+    "lesson": "成本估算过于乐观",
+    "outcome": "声称 ROI 654%，实际保守情景 -8%",
+    "principles": ["ROI 保守主义", "隐性成本倍增器"],
+    "date": "2026-02-09",
+    "analysis": {
+      "problem": "ROI 计算使用乐观数据，忽略隐性成本",
+      "issues": [
+        "成本低估 50-83%",
+        "虚构 $10,920 维护效率价值",
+        "收益假设无据"
+      ],
+      "lessons": [
+        "永远用保守情景做决策",
+        "成本 = 显性 ×1.3 + 隐性",
+        "ROI = 乐观值 ×0.5"
+      ]
+    }
+  }
+]
